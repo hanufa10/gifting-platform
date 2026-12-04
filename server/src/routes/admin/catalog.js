@@ -2,7 +2,9 @@ import { Router } from 'express';
 import db from '../../config/db.js';
 import { ah } from '../../utils/asyncHandler.js';
 import { AppError } from '../../middleware/error.js';
-import { uploadProductImage, hasValidSignature, removeFile } from '../../middleware/upload.js';
+import { uploadProductImage, hasValidImageBuffer } from '../../middleware/upload.js';
+import cloudinary from '../../config/cloudinary.js';
+import crypto from 'node:crypto';
 import { productSchema, categorySchema } from '../../validators/schemas.js';
 import { slugify } from '../../utils/calc.js';
 
@@ -37,13 +39,24 @@ r.put('/categories/:id', ah(async (req, res) => {
 }));
 
 // ---- product image upload (returns a URL the product form then stores)
+// ---- product image upload to Cloudinary
 r.post('/products/upload-image', uploadProductImage, ah(async (req, res) => {
   if (!req.file) throw new AppError(400, 'No image provided.');
-  if (!hasValidSignature(req.file.path)) {
-    removeFile(req.file.path);
+
+  if (!hasValidImageBuffer(req.file.buffer, req.file.mimetype)) {
     throw new AppError(400, 'The uploaded file is not a valid image.');
   }
-  res.status(201).json({ url: `/uploads/products/${req.file.filename}` });
+
+  const result = await cloudinary.uploader.upload(
+    `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`,
+    {
+      folder: 'maison-abay/products',
+      public_id: crypto.randomUUID(),
+      resource_type: 'image',
+    }
+  );
+
+  res.status(201).json({ url: result.secure_url });
 }));
 
 // ---- products

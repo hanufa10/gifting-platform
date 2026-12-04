@@ -28,7 +28,16 @@ const build = (dir, allowed) =>
   });
 
 export const uploadLogo = build(PRIVATE_DIR, LOGO_TYPES).single('logo');
-export const uploadProductImage = build(PUBLIC_PRODUCTS_DIR, IMAGE_TYPES).single('image');
+const productImageUpload = multer({
+  limits: { fileSize: MAX, files: 1 },
+  storage: multer.memoryStorage(),
+  fileFilter: (req, file, cb) =>
+    IMAGE_TYPES[file.mimetype]
+      ? cb(null, true)
+      : cb(new AppError(400, 'Unsupported file type.')),
+});
+
+export const uploadProductImage = productImageUpload.single('image');
 
 // Verify the real file contents (magic bytes) match an allowed type.
 export function hasValidSignature(filePath) {
@@ -42,7 +51,24 @@ export function hasValidSignature(filePath) {
   const isWebp = b.slice(0, 4).toString() === 'RIFF' && b.slice(8, 12).toString() === 'WEBP';
   return isPng || isJpg || isPdf || isWebp;
 }
+export function hasValidImageBuffer(buffer, mimetype) {
+  if (!Buffer.isBuffer(buffer)) return false;
 
+  if (mimetype === 'image/png') {
+    return buffer.slice(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]));
+  }
+
+  if (mimetype === 'image/jpeg') {
+    return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+  }
+
+  if (mimetype === 'image/webp') {
+    return buffer.slice(0, 4).toString() === 'RIFF'
+      && buffer.slice(8, 12).toString() === 'WEBP';
+  }
+
+  return false;
+}
 export function removeFile(filePath) {
   fs.promises.unlink(filePath).catch(() => {});
 }

@@ -7,6 +7,7 @@ function required(key) {
 }
 
 const jwtSecret = required('JWT_SECRET');
+
 if (jwtSecret.length < 32) throw new Error('JWT_SECRET must be at least 32 characters');
 
 export const env = {
@@ -15,6 +16,11 @@ export const env = {
   port: Number(process.env.PORT) || 4000,
   databaseUrl: required('DATABASE_URL'),
   jwtSecret,
+  cloudinary: {
+    cloudName: required('CLOUDINARY_CLOUD_NAME'),
+    apiKey: required('CLOUDINARY_API_KEY'),
+    apiSecret: required('CLOUDINARY_API_SECRET'),
+  },
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   cookieSameSite: process.env.COOKIE_SAMESITE || 'lax',
   brand: {
