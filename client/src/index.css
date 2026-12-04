@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { --c-ivory: 250 246 238; --c-sand: 239 231 215; --c-navy: 27 36 64; --c-gold: 176 143 82; --c-ink: 58 62 78; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ivory font-sans text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-serif font-semibold text-navy; letter-spacing: -0.01em; }
+  h1 { @apply text-4xl leading-tight md:text-6xl; }
+  h2 { @apply text-3xl leading-tight md:text-4xl; }
+  h3 { @apply text-xl md:text-2xl; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-gold; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply bg-navy text-ivory hover:bg-navy/90; }
+  .btn-gold { @apply bg-gold text-white hover:bg-gold/90; }
+  .btn-outline { @apply border border-navy/30 text-navy hover:border-navy hover:bg-navy/5; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .input { @apply w-full rounded-sm border border-navy/20 bg-white px-3 py-2.5 text-sm text-navy placeholder:text-ink/40 focus:border-gold focus:outline-none; }
+  .input-error { @apply border-red-500; }
+  .label { @apply mb-1 block text-sm font-medium text-navy; }
+  .card { @apply rounded-sm border border-navy/10 bg-white; }
+  .container-page { @apply mx-auto w-full max-w-6xl px-5; }
+  .section { @apply py-16 md:py-24; }
+  .badge { @apply inline-block rounded-full bg-sand px-2.5 py-0.5 text-xs font-medium text-navy; }
+}

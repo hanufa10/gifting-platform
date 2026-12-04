@@ -1,0 +1,30 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Private uploads
+server/uploads/private/*
+!server/uploads/private/.gitkeep
+
+# Product uploads (we will configure persistent hosting storage later)
+server/uploads/public/products/*
+!server/uploads/public/products/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
