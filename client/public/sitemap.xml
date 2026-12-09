@@ -1,0 +1,29 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <url>
+        <loc>https://gifting-platform-psi.vercel.app/</loc>
+    </url>
+
+    <url>
+        <loc>https://gifting-platform-psi.vercel.app/about</loc>
+    </url>
+
+    <url>
+        <loc>https://gifting-platform-psi.vercel.app/collections</loc>
+    </url>
+
+    <url>
+        <loc>https://gifting-platform-psi.vercel.app/gift-builder</loc>
+    </url>
+
+    <url>
+        <loc>https://gifting-platform-psi.vercel.app/quote</loc>
+    </url>
+
+    <url>
+        <loc>https://gifting-platform-psi.vercel.app/contact</loc>
+    </url>
+
+</urlset>
