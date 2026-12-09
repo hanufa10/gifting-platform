@@ -1,5 +1,10 @@
+
 {
   "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://maison-abay-api.onrender.com/api/sitemap.xml"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"

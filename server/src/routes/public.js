@@ -78,4 +78,54 @@ r.post('/contact', formLimiter, ah(async (req, res) => {
   res.status(201).json({ ok: true });
 }));
 
+const SITE_URL = 'https://gifting-platform-psi.vercel.app';
+
+const escapeXml = (value) =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+
+r.get('/sitemap.xml', ah(async (req, res) => {
+  const products = await db('products as p')
+  .join('categories as c', 'c.id', 'p.category_id')
+  .whereIn('p.status', ['AVAILABLE', 'MADE_TO_ORDER'])
+  .where('c.is_active', true)
+  .select('p.slug', 'p.updated_at');
+
+  const staticUrls = [
+    '/',
+    '/about',
+    '/collections',
+    '/gift-builder',
+    '/quote',
+    '/contact',
+  ];
+
+  const urls = [
+    ...staticUrls.map((path) => ({
+      loc: `${SITE_URL}${path}`,
+    })),
+
+    ...products.map((product) => ({
+      loc: `${SITE_URL}/collections/${encodeURIComponent(product.slug)}`,
+      lastmod: product.updated_at,
+    })),
+  ];
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((url) => `
+  <url>
+    <loc>${escapeXml(url.loc)}</loc>
+    ${url.lastmod ? `<lastmod>${new Date(url.lastmod).toISOString()}</lastmod>` : ''}
+  </url>`).join('')}
+</urlset>`;
+
+  res.set('Content-Type', 'application/xml; charset=utf-8');
+  res.send(xml);
+}));
+
 export default r;
